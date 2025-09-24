@@ -1,0 +1,33 @@
+{% extends 'students/base.html' %} 
+
+{% block content %} 
+
+<h2>{% if student %}Update{% else %}Add{% endif %} Student</h2> 
+
+<form method="post"> 
+
+    {% csrf_token %} 
+
+    <div class="mb-3"> 
+
+        <label class="form-label">Name</label> 
+
+        <input type="text" name="name" class="form-control" value="{% if student %}{{ student.name }}{% endif %}" required> 
+
+    </div> 
+
+    <div class="mb-3"> 
+
+        <label class="form-label">Marks</label> 
+
+        <input type="number" name="marks" class="form-control" value="{% if student %}{{ student.marks }}{% endif %}" required> 
+
+    </div> 
+
+    <button class="btn btn-success">{% if student %}Update{% else %}Add{% endif %}</button> 
+
+</form> 
+
+{% endblock %} 
+
+ 
